@@ -66,6 +66,113 @@ nav {
   text-decoration: none;
 }
 
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.home-hero-badge {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: 0.4rem 0.6rem;
+  border: 1px solid currentColor;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.home-hero-album {
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.home-hero-record {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  justify-self: center;
+  text-decoration: none;
+}
+
+.home-hero-record img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.home-hero-record-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-record:hover .home-hero-record-caption > span:first-child {
+  text-decoration: underline;
+}
+
+.home-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-top: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.home-hero-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.home-hero-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.home-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.home-products-heading {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+@media (max-width: 48rem) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+}
+
 .view-all:hover {
   text-decoration: underline;
 }
