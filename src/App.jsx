@@ -12,6 +12,7 @@ import Checkout from "./pages/Checkout.jsx";
 import Category from "./pages/Category.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import OrderStatus from "./pages/OrderStatus.jsx";
+import ShopInfo from "./pages/ShopInfo.jsx";
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -60,6 +61,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home products={products} error={productsError} />} />
           <Route path="/order-complete" element={<OrderStatus />} />
+          <Route path="/info/:page" element={<ShopInfo />} />
           <Route
             path="/checkout"
             element={
