@@ -10,7 +10,7 @@ export default function Home({ products, error }) {
         <h1>Shop</h1>
       </div>
       {error && <p role="alert">{error}</p>}
-      <ProductGrid products={products.slice(0, 6)} />
+      <ProductGrid products={products.slice(0, 8)} />
       <Link className="view-all" to="/products">
         View all products →
       </Link>
