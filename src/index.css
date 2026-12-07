@@ -1,14 +1,18 @@
 :root {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: #202020;
-  background: #fafaf9;
+  color: var(--color-text);
+  background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 
-  --color-text: #202020;
-  --color-muted: #686866;
-  --color-line: #dededb;
+  --color-background: #f7f7f8;
+  --color-text: #242529;
+  --color-muted: #67686e;
+  --color-line: #dcdde0;
+  --color-accent: #c93448;
+  --color-surface: #ededef;
+  --color-paper: #fff;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -26,7 +30,7 @@ body {
 
 a {
   color: inherit;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
 }
 
 button,
@@ -41,6 +45,6 @@ textarea {
 }
 
 ::selection {
-  color: #fafaf9;
-  background: var(--color-text);
+  color: var(--color-paper);
+  background: var(--color-accent);
 }

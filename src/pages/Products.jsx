@@ -22,69 +22,35 @@ export default function Products({ products, error }) {
   return (
     <main className="products container" id="main" tabIndex={-1}>
       <div className="page-heading">
-        <h1>Products</h1>
+        <h1>All records</h1>
       </div>
       {error && <p role="alert">{error}</p>}
       <div className="product-filters">
-        <fieldset>
+        <fieldset className="product-category-filter">
           <legend>Category</legend>
-          <label>
-            <input
-              type="radio"
-              name="category"
-              value=""
-              checked={category === ""}
-              onChange={(e) => setCategory(e.target.value)}
-            />
-            All categories
-          </label>
-          {categories.map((value) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="category"
-                value={value}
-                checked={category === value}
-                onChange={(e) => setCategory(e.target.value)}
-              />
-              {value}
-            </label>
-          ))}
+          <div className="product-category-options">
+            {["", ...categories].map((value) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="record-category"
+                  value={value}
+                  checked={category === value}
+                  onChange={(event) => setCategory(event.target.value)}
+                />
+                {value || "All categories"}
+              </label>
+            ))}
+          </div>
         </fieldset>
-
-        <fieldset>
-          <legend>Price order</legend>
-          <label>
-            <input
-              type="radio"
-              name="sort"
-              value=""
-              checked={sort === ""}
-              onChange={(e) => setSort(e.target.value)}
-            />
-            Default
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="sort"
-              value="ascending"
-              checked={sort === "ascending"}
-              onChange={(e) => setSort(e.target.value)}
-            />
-            Low to high
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="sort"
-              value="descending"
-              checked={sort === "descending"}
-              onChange={(e) => setSort(e.target.value)}
-            />
-            High to low
-          </label>
-        </fieldset>
+        <div className="product-filter-control">
+          <label htmlFor="record-price-order">Price order</label>
+          <select id="record-price-order" value={sort} onChange={(event) => setSort(event.target.value)}>
+            <option value="">Default</option>
+            <option value="ascending">Low to high</option>
+            <option value="descending">High to low</option>
+          </select>
+        </div>
       </div>
       <ProductGrid products={visibleProducts} />
     </main>

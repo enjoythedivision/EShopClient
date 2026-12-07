@@ -24,7 +24,7 @@ export default function Product({addToCart}) {
   return (
     <main className="product-page container" id="main" tabIndex={-1}>
       <Link className="product-back" to="/products">
-        ← Back to products
+        Back to records
       </Link>
 
       {error ? (

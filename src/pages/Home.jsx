@@ -13,8 +13,8 @@ export default function Home({ products, error }) {
           {featuredRecord && <span className="home-hero-badge">Pick of the month</span>}
           <h1 id="hero-title">{featuredRecord ? featuredRecord.artist : "Browse the catalogue"}</h1>
           {featuredRecord && <p className="home-hero-album">{featuredRecord.title}</p>}
-          <Link className="home-hero-link" to="/products">
-            Shop all records <span aria-hidden="true">→</span>
+          <Link className="home-hero-link" to={featuredRecord ? `/products/${featuredRecord.id}` : "/products"}>
+            {featuredRecord ? "View record" : "Browse records"}
           </Link>
         </div>
         {featuredRecord ? (
@@ -27,7 +27,6 @@ export default function Home({ products, error }) {
               fetchPriority="high"
             />
             <span className="home-hero-record-caption">
-              <span>View record <span aria-hidden="true">↗</span></span>
               <span>€{featuredRecord.price.toFixed(2)}</span>
             </span>
           </Link>
@@ -43,19 +42,23 @@ export default function Home({ products, error }) {
           </div>
         )}
       </section>
-      <h2 className="home-products-heading">The collection</h2>
-      {error && <p role="alert">{error}</p>}
-      <ProductGrid products={products.slice(0, 8)} />
-      <Link className="view-all" to="/products">
-        View all products →
-      </Link>
-      <section className="home-categories">
-        <h2>Browse by category</h2>
-        <div className="category-links">
-          {categories.map((category) => (
-            <Link key={category} to={`/category/${category}`}>{category}</Link>
-          ))}
+      {categories.length > 0 && (
+        <nav className="home-genres" aria-label="Record genres">
+          <h2 className="home-genres-label">Browse by category</h2>
+          <div className="category-links">
+            {categories.map((category) => (
+              <Link key={category} to={`/category/${encodeURIComponent(category)}`}>{category}</Link>
+            ))}
+          </div>
+        </nav>
+      )}
+      <section aria-labelledby="collection-title">
+        <div className="home-collection-heading">
+          <h2 id="collection-title">The collection</h2>
+          <Link to="/products">All records</Link>
         </div>
+        {error && <p role="alert">{error}</p>}
+        <ProductGrid products={products.slice(0, 8)} />
       </section>
     </main>
   );

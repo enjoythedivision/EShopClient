@@ -21,7 +21,7 @@ export default function OrderStatus() {
           </p>
         )}
         <Link className="view-all" to="/products">
-          Continue shopping →
+          Continue shopping
         </Link>
         <Link className="order-status-home" to="/">
           Back to home
