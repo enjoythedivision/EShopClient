@@ -485,6 +485,20 @@ h1 {
   font-size: 0.8125rem;
 }
 
+.shop-info section {
+  margin-block: var(--space-4);
+}
+
+.shop-info h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.shop-info section p {
+  margin-top: 0.75rem;
+}
+
 .shop-info a {
   display: inline-flex;
   align-items: center;
