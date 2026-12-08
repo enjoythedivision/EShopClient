@@ -1,24 +1,43 @@
-import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { getProduct } from "../api/products.js";
 
-export default function Product({addToCart}) {
+export default function Product({ addToCart }) {
 
   const { id } = useParams();
 
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    getProduct(id)
-      .then((product) => {
-        setProduct(product);
-        setError("");
-      })
-      .catch((error) => {
-        setProduct(null);
-        setError(error.message);
-      });
+    // Ignore this response if we have already left the page.
+    let ignore = false;
+
+    async function loadData() {
+      setIsLoading(true);
+      setError("");
+      try {
+        const data = await getProduct(id);
+        if (!ignore) {
+          setProduct(data);
+          setError("");
+        }
+      } catch (error) {
+        if (!ignore) {
+          setProduct(null);
+          setError(error.message);
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    }
+
+    loadData();
+
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
   return (
@@ -29,7 +48,7 @@ export default function Product({addToCart}) {
 
       {error ? (
         <p role="alert">{error}</p>
-      ) : !product ? (
+      ) : isLoading || !product ? (
         <p>Loading product...</p>
       ) : (
         <article className="product-detail">
@@ -47,7 +66,7 @@ export default function Product({addToCart}) {
           </div>
 
           <div className="product-info">
-            <Link to={`/category/${product.productCategory}`}>{product.productCategory}</Link>
+            <Link to={`/category/${encodeURIComponent(product.productCategory)}`}>{product.productCategory}</Link>
             <h1>{product.title}</h1>
             <p className="product-artist">{product.artist}</p>
             <p className="product-price">€{product.price.toFixed(2)}</p>

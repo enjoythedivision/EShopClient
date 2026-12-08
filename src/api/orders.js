@@ -14,5 +14,6 @@ export async function createOrder(order) {
     throw new Error(message || "Error creating order.");
   }
 
+  if (response.status === 204) return;
   return response.json();
 }

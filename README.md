@@ -52,9 +52,20 @@ React, React Router, and Vite. API requests use the browser's `fetch` function.
 
 The page components are in `src/pages`, shared components are in `src/components`, and API calls are in `src/api`.
 
+## Architecture
+
+- `App.jsx` defines the shared layout and routes and keeps the cart in `useState`. Each catalogue page loads its own data, so cart, checkout and information pages do not wait for the catalogue API.
+- Cart data and functions are passed directly through props: `Header` reads `cartItems`, `Product` calls `addToCart`, and `Cart` and `Checkout` use `setCartItems` to update quantities or clear a completed order. Saved-cart validation lives in `state/cart.js`.
+- The cart is saved to `localStorage` under `eshop.cart.v1`. Invalid saved entries are discarded. If browser storage is unavailable, the cart still works in memory.
+- Each catalogue page uses its own `useState` and `useEffect` to call the API and track data, loading and errors. A cleanup flag ignores late responses when leaving a page. Requests are not cancelled.
+- `api/client.js` exports the backend URL from `VITE_API_BASE_URL`. Each function in `api/products.js` and `api/orders.js` makes its own `fetch` request, checks for HTTP errors and reads the response. There is no application-level cache; each call requests data from the backend.
+- `api/products.js` and `api/orders.js` expose endpoint-specific functions. Product filtering and sorting in the catalogue remain local to the page.
+
+Prices and stock displayed by the client are snapshots. The backend must validate the current price and available stock when creating an order.
+
 ## Current limits
 
-The cart is stored in memory, so refreshing the page clears it. Checkout creates an order, but there is no online payment or user login yet.
+The cart is saved in this browser; it is not synchronized across devices or already-open tabs. Checkout creates an order, but there is no online payment or user login yet.
 
 ## Other commands
 

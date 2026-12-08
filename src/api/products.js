@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "./client";
 
-async function getProducts() {
+export async function getProducts() {
   const response = await fetch(`${API_BASE_URL}/products`, {
     method: "GET",
   });
@@ -13,8 +13,8 @@ async function getProducts() {
   return response.json();
 }
 
-async function getProduct(id) {
-  const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+export async function getProduct(id) {
+  const response = await fetch(`${API_BASE_URL}/products/${encodeURIComponent(id)}`, {
     method: "GET",
   });
 
@@ -26,8 +26,8 @@ async function getProduct(id) {
   return response.json();
 }
 
-async function getProductsByCategory(category) {
-  const response = await fetch(`${API_BASE_URL}/products/category/${category}`, {
+export async function getProductsByCategory(category) {
+  const response = await fetch(`${API_BASE_URL}/products/category/${encodeURIComponent(category)}`, {
     method: "GET",
   });
 
@@ -39,12 +39,9 @@ async function getProductsByCategory(category) {
   return response.json();
 }
 
-//Below are CREATE, UPDATE, DELETE functions for products, meant to be used in the admin panel.
-//The endpoints are implemented in the backend, but not yet used in the frontend.
-// They are included here for future use when user roles and authorisation are implemented.
-
-async function deleteProduct(id) {
-  const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+// These functions are reserved for the future admin interface.
+export async function deleteProduct(id) {
+  const response = await fetch(`${API_BASE_URL}/products/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 
@@ -54,7 +51,7 @@ async function deleteProduct(id) {
   }
 }
 
-async function createProduct(productData) {
+export async function createProduct(productData) {
   const response = await fetch(`${API_BASE_URL}/products`, {
     method: "POST",
     headers: {
@@ -68,11 +65,12 @@ async function createProduct(productData) {
     throw new Error(message || "Error creating product.");
   }
 
+  if (response.status === 204) return;
   return response.json();
 }
 
-async function updateProduct(id, productData) {
-  const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+export async function updateProduct(id, productData) {
+  const response = await fetch(`${API_BASE_URL}/products/${encodeURIComponent(id)}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -85,7 +83,6 @@ async function updateProduct(id, productData) {
     throw new Error(message || "Error updating product.");
   }
 
+  if (response.status === 204) return;
   return response.json();
 }
-
-export { getProducts, getProduct, updateProduct, createProduct, deleteProduct, getProductsByCategory};

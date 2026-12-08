@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 
-export default function Header({cartItems}) {
+export default function Header({ cartItems }) {
   return (
     <header className="site-header container">
       <Link className="wordmark" to="/" aria-label="Eshop home">E-shop</Link>

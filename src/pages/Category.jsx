@@ -1,24 +1,45 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ProductGrid from "../components/ProductGrid";
-import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
 import { getProductsByCategory } from "../api/products";
 
 export default function Category() {
   const { category } = useParams();
   const [results, setResults] = useState([]);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    getProductsByCategory(category)
-      .then((products) => {
-        setResults(products);
-        setError("");
-      })
-      .catch((error) => {
-        setResults([]);
-        setError(error.message);
-      });
+    // Ignore this response if we have already left the page.
+    let ignore = false;
+
+    async function loadData() {
+      setIsLoading(true);
+      setError("");
+      try {
+        const data = await getProductsByCategory(category);
+        if (!ignore) {
+          setResults(data);
+          setError("");
+        }
+      } catch (error) {
+        if (!ignore) {
+          setResults([]);
+          setError(error.message);
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    }
+
+    loadData();
+
+    return () => {
+      ignore = true;
+    };
   }, [category]);
+  if (isLoading) return <Loading />;
 
   return (
     <main className="products container" id="main">

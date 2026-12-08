@@ -1,7 +1,42 @@
+import { useEffect, useState } from "react";
+import { getProducts } from "../api/products";
+import Loading from "../components/Loading";
 import { Link } from "react-router-dom";
 import ProductGrid from "../components/ProductGrid";
 
-export default function Home({ products, error }) {
+export default function Home() {
+  const [products, setProducts] = useState([]);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Ignore this response if we have already left the page.
+    let ignore = false;
+
+    async function loadData() {
+      try {
+        const data = await getProducts();
+        if (!ignore) {
+          setProducts(data);
+          setError("");
+        }
+      } catch (error) {
+        if (!ignore) {
+          setProducts([]);
+          setError(error.message);
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    }
+
+    loadData();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
+  if (isLoading) return <Loading />;
   const categories = [...new Set(products.map(p => p.productCategory))];
   const featuredRecord = products.find(product => product.imageUrl && product.stock > 0)
     ?? products.find(product => product.imageUrl);

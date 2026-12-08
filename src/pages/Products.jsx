@@ -1,9 +1,44 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getProducts } from "../api/products";
+import Loading from "../components/Loading";
 import ProductGrid from "../components/ProductGrid";
 
-export default function Products({ products, error }) {
+export default function Products() {
+  const [products, setProducts] = useState([]);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Ignore this response if we have already left the page.
+    let ignore = false;
+
+    async function loadData() {
+      try {
+        const data = await getProducts();
+        if (!ignore) {
+          setProducts(data);
+          setError("");
+        }
+      } catch (error) {
+        if (!ignore) {
+          setProducts([]);
+          setError(error.message);
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    }
+
+    loadData();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("");
+  if (isLoading) return <Loading />;
+
   const categories = [...new Set(products.map(product => String(product.productCategory)))];
 
   const visibleProducts = products.filter(
