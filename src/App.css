@@ -732,7 +732,7 @@ h1 {
   gap: var(--space-2);
 }
 
-.cart-quantity button {
+.cart-quantity button:not(.cart-remove) {
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--color-line);
@@ -742,8 +742,23 @@ h1 {
   cursor: pointer;
 }
 
-.cart-quantity button:hover {
+.cart-quantity button:not(.cart-remove):hover {
   border-color: var(--color-text);
+}
+
+.cart-remove {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.cart-remove:hover {
+  color: var(--color-accent);
 }
 
 @media (max-width: 30rem) {
@@ -756,7 +771,7 @@ h1 {
     gap: var(--space-1);
   }
 
-  .cart-quantity button {
+  .cart-quantity button:not(.cart-remove) {
     width: 2rem;
   }
 }
