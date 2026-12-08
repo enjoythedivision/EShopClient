@@ -16,6 +16,9 @@ export default function Header({ cartItems, user, setUser }) {
         <NavLink to="/cart" className="nav-link">Cart ({cartItems.reduce((total, item) => total + item.quantity, 0)})</NavLink>
         {!user && <NavLink to="/login" className="nav-link">Login</NavLink>}
         {user && (
+          <NavLink to="/my-orders" className="nav-link">My Orders</NavLink>
+        )}
+        {user && (
           <button type="button" className="logout-button" aria-label="Logout" title="Logout" onClick={handleLogout}>
             <LogOut size={22} aria-hidden="true" />
           </button>

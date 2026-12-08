@@ -37,22 +37,29 @@ export default function Home() {
     };
   }, []);
   if (isLoading) return <Loading />;
+  if (error) {
+    return (
+      <main className="home container" id="main" tabIndex={-1}>
+        <p role="alert">Δεν ήταν δυνατή η φόρτωση των προϊόντων. Δοκίμασε ξανά αργότερα.</p>
+      </main>
+    );
+  }
   const categories = [...new Set(products.map(p => p.productCategory))];
   const featuredRecord = products.find(product => product.imageUrl && product.stock > 0)
     ?? products.find(product => product.imageUrl);
 
   return (
     <main className="home container" id="main" tabIndex={-1}>
+      {featuredRecord && (
       <section className="home-hero" aria-labelledby="hero-title">
         <div className="home-hero-copy">
-          {featuredRecord && <span className="home-hero-badge">Pick of the month</span>}
-          <h1 id="hero-title">{featuredRecord ? featuredRecord.artist : "Browse the catalogue"}</h1>
-          {featuredRecord && <p className="home-hero-album">{featuredRecord.title}</p>}
-          <Link className="home-hero-link" to={featuredRecord ? `/products/${featuredRecord.id}` : "/products"}>
-            {featuredRecord ? "View record" : "Browse records"}
+          <span className="home-hero-badge">Pick of the month</span>
+          <h1 id="hero-title">{featuredRecord.artist}</h1>
+          <p className="home-hero-album">{featuredRecord.title}</p>
+          <Link className="home-hero-link" to={`/products/${featuredRecord.id}`}>
+            View record
           </Link>
         </div>
-        {featuredRecord ? (
           <Link className="home-hero-record" to={`/products/${featuredRecord.id}`}>
             <img
               src={featuredRecord.imageUrl}
@@ -65,18 +72,8 @@ export default function Home() {
               <span>€{featuredRecord.price.toFixed(2)}</span>
             </span>
           </Link>
-        ) : (
-          <div className="home-hero-photo">
-            <img
-              src="/images/vinyl-turntable.jpg"
-              alt="Black and white close-up of a vinyl record on a turntable"
-              width="1200"
-              height="800"
-              fetchPriority="high"
-            />
-          </div>
-        )}
       </section>
+      )}
       {categories.length > 0 && (
         <nav className="home-genres" aria-label="Record genres">
           <h2 className="home-genres-label">Browse by category</h2>
@@ -92,7 +89,6 @@ export default function Home() {
           <h2 id="collection-title">The collection</h2>
           <Link to="/products">All records</Link>
         </div>
-        {error && <p role="alert">{error}</p>}
         <ProductGrid products={products.slice(0, 8)} />
       </section>
     </main>

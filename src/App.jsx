@@ -15,6 +15,7 @@ import OrderStatus from "./pages/OrderStatus.jsx";
 import ShopInfo from "./pages/ShopInfo.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import MyOrders from "./pages/MyOrders.jsx";
 import "./App.css";
 
 export default function App() {
@@ -116,6 +117,7 @@ export default function App() {
             path="/cart"
             element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
           />
+          <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/products" element={<Products />} />
           <Route
             path="/products/:id"
