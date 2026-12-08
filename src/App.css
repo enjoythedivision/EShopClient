@@ -49,6 +49,23 @@
   color: var(--color-accent);
 }
 
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  color: var(--color-accent);
+}
+
 .nav-link.active {
   color: var(--color-accent);
 }
