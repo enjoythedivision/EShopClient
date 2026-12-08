@@ -5,11 +5,15 @@ import { API_BASE_URL } from "../api/client";
 export default function Register() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (isSubmitting) return;
+
     setError("");
+    setIsSubmitting(true);
 
     try {
       const response = await fetch(`${API_BASE_URL}/auth/register`, {
@@ -26,6 +30,8 @@ export default function Register() {
       });
     } catch (error) {
       setError(error.message);
+    } finally {
+      setIsSubmitting(false);
     }
   }
   return (
@@ -64,7 +70,9 @@ export default function Register() {
             />
           </div>
           {error && <p className="auth-message auth-error" role="alert">{error}</p>}
-          <button className="auth-submit" type="submit">Create account</button>
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Περίμενε…" : "Create account"}
+          </button>
         </form>
 
         <p className="auth-switch">

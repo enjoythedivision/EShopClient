@@ -5,12 +5,16 @@ import { API_BASE_URL } from "../api/client";
 export default function Login({ setUser }) {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (isSubmitting) return;
+
     setError("");
+    setIsSubmitting(true);
 
     try {
       const response = await fetch(
@@ -31,6 +35,8 @@ export default function Login({ setUser }) {
       navigate("/");
     } catch (error) {
       setError(error.message);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -76,7 +82,9 @@ export default function Login({ setUser }) {
             />
           </div>
           {error && <p className="auth-message auth-error" role="alert">{error}</p>}
-          <button className="auth-submit" type="submit">Login</button>
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Περίμενε…" : "Login"}
+          </button>
         </form>
 
         <p className="auth-switch">

@@ -990,7 +990,7 @@ h1 {
   cursor: pointer;
 }
 
-.auth-submit:hover {
+.auth-submit:hover:not(:disabled) {
   border-color: var(--color-accent);
   background: var(--color-accent);
 }
@@ -1033,4 +1033,9 @@ h1 {
   border-color: #e7bac1;
   background: #fff3f4;
   color: #9e2234;
+}
+
+.auth-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
