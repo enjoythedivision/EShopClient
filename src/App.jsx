@@ -16,6 +16,8 @@ import Login from "./pages/Login.jsx";
 import "./App.css";
 
 export default function App() {
+  const [user, setUser] = useState(null);
+
   const [cartItems, setCartItems] = useState(() => {
     try {
       return restoreCart(window.localStorage);
@@ -34,7 +36,9 @@ export default function App() {
 
   function addToCart(product) {
     setCartItems((previousItems) => {
-      const alreadyInCart = previousItems.some((item) => item.id === product.id);
+      const alreadyInCart = previousItems.some(
+        (item) => item.id === product.id,
+      );
 
       if (alreadyInCart) {
         return previousItems.map((item) =>
@@ -51,17 +55,30 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="app">
-        <a className="skip-link" href="#main">Skip to content</a>
-        <Header cartItems={cartItems} />
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Header cartItems={cartItems} user={user} setUser={setUser} />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login user={user} setUser={setUser} />} />
           <Route path="/order-complete" element={<OrderStatus />} />
           <Route path="/info/:page" element={<ShopInfo />} />
-          <Route path="/checkout" element={<Checkout cartItems={cartItems} setCartItems={setCartItems} />} />
-          <Route path="/cart" element={<Cart cartItems={cartItems} setCartItems={setCartItems} />} />
+          <Route
+            path="/checkout"
+            element={
+              <Checkout cartItems={cartItems} setCartItems={setCartItems} />
+            }
+          />
+          <Route
+            path="/cart"
+            element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
+          />
           <Route path="/products" element={<Products />} />
-          <Route path="/products/:id" element={<Product addToCart={addToCart} />} />
+          <Route
+            path="/products/:id"
+            element={<Product addToCart={addToCart} />}
+          />
           <Route path="/category/:category" element={<Category />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

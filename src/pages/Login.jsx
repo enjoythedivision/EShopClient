@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api/client";
 
-export default function Login() {
+export default function Login({ setUser }) {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -26,6 +26,7 @@ export default function Login() {
       }
       const data = await response.json();
       sessionStorage.setItem("accessToken", data.accessToken);
+      setUser({ email: formData.email });
       navigate("/");
     } catch (error) {
       setError(error.message);
