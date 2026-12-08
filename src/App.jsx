@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import { useEffect, useState } from "react";
 import { CART_STORAGE_KEY, restoreCart } from "./state/cart.js";
+import { API_BASE_URL } from "./api/client.js";
 import Home from "./pages/Home.jsx";
 import Cart from "./pages/Cart.jsx";
 import Products from "./pages/Products.jsx";
@@ -17,6 +18,7 @@ import "./App.css";
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const [authError, setAuthError] = useState("");
 
   const [cartItems, setCartItems] = useState(() => {
     try {
@@ -25,6 +27,40 @@ export default function App() {
       return [];
     }
   });
+
+  useEffect(() => {
+    async function checkUser() {
+      try {
+        const token = sessionStorage.getItem("accessToken");
+        if (!token) return;
+
+        const response = await fetch(`${API_BASE_URL}/auth/manage/info`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (response.status === 401) {
+          sessionStorage.removeItem("accessToken");
+          setUser(null);
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not check your login. Please try refreshing the page.");
+        }
+
+        const data = await response.json();
+        setUser({ email: data.email });
+      } catch (error) {
+        setAuthError(error.message);
+      }
+    }
+
+    checkUser();
+
+  }, []);
 
   useEffect(() => {
     try {
@@ -59,9 +95,13 @@ export default function App() {
           Skip to content
         </a>
         <Header cartItems={cartItems} user={user} setUser={setUser} />
+        {authError && <p className="container" role="alert">{authError}</p>}
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login user={user} setUser={setUser} />} />
+          <Route
+            path="/login"
+            element={<Login user={user} setUser={setUser} />}
+          />
           <Route path="/order-complete" element={<OrderStatus />} />
           <Route path="/info/:page" element={<ShopInfo />} />
           <Route
