@@ -908,3 +908,129 @@ h1 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Login and registration share the same layout. */
+.auth-page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(2rem, 7vw, 5rem);
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 29rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 0.25rem;
+  background: var(--color-paper);
+}
+
+.auth-panel h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.auth-description {
+  margin: 0.875rem 0 2rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.auth-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.25rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.auth-field input::placeholder {
+  color: var(--color-muted);
+}
+
+.auth-field input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.auth-submit {
+  min-height: 3rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-text);
+  border-radius: 0.25rem;
+  background: var(--color-text);
+  color: var(--color-paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-submit:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.auth-switch {
+  margin: 1.75rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-message {
+  margin: 0;
+  padding: 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.auth-success {
+  margin-bottom: 1.5rem;
+  border-color: #b7d3bf;
+  background: #f0f7f2;
+  color: #285d38;
+}
+
+.auth-error {
+  border-color: #e7bac1;
+  background: #fff3f4;
+  color: #9e2234;
+}

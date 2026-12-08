@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../api/client";
 
 export default function Register() {
@@ -29,29 +29,48 @@ export default function Register() {
     }
   }
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="email">Email:</label>
-        <input
-          type="email"
-          id="email"
-          value={formData.email}
-          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-        />
-      </div>
-      <div>
-        <label htmlFor="password">Password:</label>
-        <input
-          type="password"
-          id="password"
-          value={formData.password}
-          onChange={(e) =>
-            setFormData({ ...formData, password: e.target.value })
-          }
-        />
-      </div>
-      {error && <p role="alert">{error}</p>}
-      <button type="submit">Register</button>
-    </form>
+    <main className="auth-page container" id="main" tabIndex={-1}>
+      <section className="auth-panel" aria-labelledby="register-title">
+        <h1 id="register-title">Join the collection.</h1>
+        <p className="auth-description">Create your E-shop account with your email and a password.</p>
+
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div className="auth-field">
+            <label htmlFor="register-email">Email</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              placeholder="you@example.com"
+              required
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-password">Password</label>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Choose a password"
+              required
+              value={formData.password}
+              onChange={(e) =>
+                setFormData({ ...formData, password: e.target.value })
+              }
+            />
+          </div>
+          {error && <p className="auth-message auth-error" role="alert">{error}</p>}
+          <button className="auth-submit" type="submit">Create account</button>
+        </form>
+
+        <p className="auth-switch">
+          Έχεις ήδη λογαριασμό; <Link to="/login">Login</Link>
+        </p>
+      </section>
+    </main>
   );
 }

@@ -14,6 +14,7 @@ import NotFound from "./pages/NotFound.jsx";
 import OrderStatus from "./pages/OrderStatus.jsx";
 import ShopInfo from "./pages/ShopInfo.jsx";
 import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 import "./App.css";
 
 export default function App() {
@@ -98,6 +99,7 @@ export default function App() {
         {authError && <p className="container" role="alert">{authError}</p>}
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/register" element={<Register />} />
           <Route
             path="/login"
             element={<Login user={user} setUser={setUser} />}
