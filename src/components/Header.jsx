@@ -19,7 +19,7 @@ export default function Header({ cartItems, user, setUser }) {
           <NavLink to="/admin/products" className="nav-link">Manage products</NavLink>
         )}
         {user && (
-          <NavLink to={user.isAdmin ? "/admin/orders" : "/my-orders"} className="nav-link">
+          <NavLink to="/orders" className="nav-link">
             {user.isAdmin ? "Manage orders" : "My Orders"}
           </NavLink>
         )}

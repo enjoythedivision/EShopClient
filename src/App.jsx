@@ -104,7 +104,7 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route
             path="/login"
-            element={<Login user={user} setUser={setUser} />}
+            element={<Login setUser={setUser} />}
           />
           <Route path="/order-complete" element={<OrderStatus />} />
           <Route path="/info/:page" element={<ShopInfo />} />
@@ -118,8 +118,7 @@ export default function App() {
             path="/cart"
             element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
           />
-          <Route path="/my-orders" element={<MyOrders user={user} />} />
-          <Route path="/admin/orders" element={<MyOrders user={user} />} />
+          <Route path="/orders" element={<MyOrders user={user} />} />
           <Route path="/admin/products" element={<AdminProducts user={user} />} />
           <Route path="/products" element={<Products />} />
           <Route

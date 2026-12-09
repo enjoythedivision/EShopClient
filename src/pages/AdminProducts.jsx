@@ -46,7 +46,6 @@ export default function AdminProducts({ user }) {
       artist: product.artist,
       description: product.description,
       price: product.price,
-      stock: product.stock,
       imageUrl: product.imageUrl || "",
       productCategory: product.productCategory,
     });
@@ -136,6 +135,14 @@ export default function AdminProducts({ user }) {
     }
   }
 
+  let submitButtonText = "Add product";
+  if (editingId !== null) {
+    submitButtonText = "Save changes";
+  }
+  if (isSubmitting) {
+    submitButtonText = "Please wait…";
+  }
+
   if (!user?.isAdmin) {
     return (
       <main className="admin-products container" id="main" tabIndex={-1}>
@@ -181,7 +188,7 @@ export default function AdminProducts({ user }) {
                 <option value="Electronic">Electronic</option>
               </select>
               <div className="admin-product-actions">
-                <button type="submit">{isSubmitting ? "Please wait…" : editingId !== null ? "Save changes" : "Add product"}</button>
+                <button type="submit">{submitButtonText}</button>
                 {editingId !== null && <button type="button" onClick={cancelEdit}>Cancel</button>}
               </div>
             </fieldset>

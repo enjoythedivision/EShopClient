@@ -1069,8 +1069,6 @@ h1 {
   letter-spacing: -0.04em;
 }
 
-
-
 .my-orders-list {
   display: grid;
   gap: 1rem;
@@ -1078,8 +1076,8 @@ h1 {
 
 .my-order {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 1.5rem;
   padding: clamp(1rem, 3vw, 1.75rem);
   border: 1px solid var(--color-line);
@@ -1119,10 +1117,56 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.my-order-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.my-order-customer {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.my-order-customer p {
+  margin: 0 0 0.5rem;
+}
+
+.my-order-items {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.my-order-items li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.my-order-items small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: inherit;
+}
+
+.my-orders > .auth-message {
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 30rem) {
   .my-order {
-    align-items: flex-start;
-    flex-direction: column;
     gap: 1rem;
   }
 
@@ -1312,57 +1356,4 @@ h1 {
 .admin-restock button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.my-order {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.my-order-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.my-order-customer {
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  overflow-wrap: anywhere;
-}
-
-.my-order-customer p {
-  margin: 0 0 0.5rem;
-}
-
-.my-order-items {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--color-line);
-  list-style: none;
-}
-
-.my-order-items li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  font-size: 0.875rem;
-  overflow-wrap: anywhere;
-}
-
-.my-order-items small {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--color-muted);
-  font-size: inherit;
-}
-
-.my-orders > .auth-message {
-  margin-bottom: 1rem;
 }
