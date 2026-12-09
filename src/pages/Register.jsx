@@ -22,6 +22,15 @@ export default function Register() {
         headers: { "Content-Type": "application/json" },
       });
 
+      if (response.status === 400) {
+        const data = await response.json();
+
+        const messages = Object.values(data.errors || {});
+        const message = messages.flat().join(" ");
+
+        throw new Error(message || "Registration failed.");
+      }
+
       if (!response.ok) {
         throw new Error("Connection failed. Try again.");
       }
@@ -34,11 +43,14 @@ export default function Register() {
       setIsSubmitting(false);
     }
   }
+
   return (
     <main className="auth-page container" id="main" tabIndex={-1}>
       <section className="auth-panel" aria-labelledby="register-title">
         <h1 id="register-title">Join the collection.</h1>
-        <p className="auth-description">Create your E-shop account with your email and a password.</p>
+        <p className="auth-description">
+          Create your E-shop account with your email and a password.
+        </p>
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="auth-field">
@@ -51,7 +63,9 @@ export default function Register() {
               placeholder="you@example.com"
               required
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
             />
           </div>
           <div className="auth-field">
@@ -69,7 +83,11 @@ export default function Register() {
               }
             />
           </div>
-          {error && <p className="auth-message auth-error" role="alert">{error}</p>}
+          {error && (
+            <p className="auth-message auth-error" role="alert">
+              {error}
+            </p>
+          )}
           <button className="auth-submit" type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Περίμενε…" : "Create account"}
           </button>

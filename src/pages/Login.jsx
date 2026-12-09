@@ -26,9 +26,14 @@ export default function Login({ setUser }) {
         },
       );
 
-      if (!response.ok) {
-        throw new Error("Connection failed. Try again.");
+      if (response.status === 401) {
+        throw new Error("Invalid email or password.");
       }
+
+      if (!response.ok) {
+        throw new Error("Login failed. Please try again later.");
+      }
+      
       const data = await response.json();
       sessionStorage.setItem("accessToken", data.accessToken);
       setUser({ email: formData.email });
@@ -63,7 +68,9 @@ export default function Login({ setUser }) {
               placeholder="you@example.com"
               required
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
             />
           </div>
           <div className="auth-field">
@@ -81,7 +88,11 @@ export default function Login({ setUser }) {
               }
             />
           </div>
-          {error && <p className="auth-message auth-error" role="alert">{error}</p>}
+          {error && (
+            <p className="auth-message auth-error" role="alert">
+              {error}
+            </p>
+          )}
           <button className="auth-submit" type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Περίμενε…" : "Login"}
           </button>
