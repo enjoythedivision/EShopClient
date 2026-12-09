@@ -9,7 +9,6 @@ export default function Products() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Ignore this response if we have already left the page.
     let ignore = false;
 
     async function loadData() {

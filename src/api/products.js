@@ -40,7 +40,6 @@ export async function getProductsByCategory(category) {
   return response.json();
 }
 
-// Admin actions send the token so the API can check the user's role.
 export async function deleteProduct(id) {
   const token = sessionStorage.getItem("accessToken");
   const response = await fetch(`${API_BASE_URL}/products/${encodeURIComponent(id)}`, {

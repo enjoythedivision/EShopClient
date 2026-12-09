@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import { useEffect, useState } from "react";
-import { CART_STORAGE_KEY, restoreCart } from "./state/cart.js";
 import { API_BASE_URL } from "./api/client.js";
 import { checkSession } from "./api/checkSession.js";
 import Home from "./pages/Home.jsx";
@@ -26,7 +25,20 @@ export default function App() {
 
   const [cartItems, setCartItems] = useState(() => {
     try {
-      return restoreCart(window.localStorage);
+      const savedCart = localStorage.getItem("eshop.cart.v1");
+      if (!savedCart) return [];
+
+      const items = JSON.parse(savedCart);
+      if (!Array.isArray(items)) return [];
+
+      for (const item of items) {
+        if (!item || item.id == null) return [];
+        if (typeof item.title !== "string") return [];
+        if (typeof item.price !== "number" || item.price < 0) return [];
+        if (!Number.isInteger(item.quantity) || item.quantity < 1) return [];
+      }
+
+      return items;
     } catch {
       return [];
     }
@@ -68,9 +80,8 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+      localStorage.setItem("eshop.cart.v1", JSON.stringify(cartItems));
     } catch {
-      // The cart still works if browser storage is unavailable.
     }
   }, [cartItems]);
 

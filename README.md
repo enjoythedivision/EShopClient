@@ -55,8 +55,8 @@ The page components are in `src/pages`, shared components are in `src/components
 ## Architecture
 
 - `App.jsx` defines the shared layout and routes and keeps the cart in `useState`. Each catalogue page loads its own data, so cart, checkout and information pages do not wait for the catalogue API.
-- Cart data and functions are passed directly through props: `Header` reads `cartItems`, `Product` calls `addToCart`, and `Cart` and `Checkout` use `setCartItems` to update quantities or clear a completed order. Saved-cart validation lives in `state/cart.js`.
-- The cart is saved to `localStorage` under `eshop.cart.v1`. Invalid saved entries are discarded. If browser storage is unavailable, the cart still works in memory.
+- Cart data and functions are passed directly through props: `Header` reads `cartItems`, `Product` calls `addToCart`, and `Cart` and `Checkout` use `setCartItems` to update quantities or clear a completed order. The saved cart is read and checked directly in `App.jsx`.
+- The cart is saved to `localStorage` under `eshop.cart.v1`. An invalid saved cart is replaced with an empty cart. If browser storage is unavailable, the cart still works in memory.
 - Each catalogue page uses its own `useState` and `useEffect` to call the API and track data, loading and errors. A cleanup flag ignores late responses when leaving a page. Requests are not cancelled.
 - `api/client.js` exports the backend URL from `VITE_API_BASE_URL`. Each function in `api/products.js` and `api/orders.js` makes its own `fetch` request, checks for HTTP errors and reads the response. There is no application-level cache; each call requests data from the backend.
 - `api/products.js` and `api/orders.js` expose endpoint-specific functions. Product filtering and sorting in the catalogue remain local to the page.
