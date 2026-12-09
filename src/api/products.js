@@ -64,6 +64,12 @@ export async function createProduct(productData) {
     body: JSON.stringify(productData),
   });
 
+  if (response.status === 400) {
+    const data = await response.json();
+    const messages = Object.values(data.errors || {});
+    throw new Error(messages.flat().join(" ") || "Please check the product details.");
+  }
+
   if (!response.ok) {
     const message = await response.text();
     throw new Error(message || "Error creating product.");
@@ -83,6 +89,12 @@ export async function updateProduct(id, productData) {
     },
     body: JSON.stringify(productData),
   });
+
+  if (response.status === 400) {
+    const data = await response.json();
+    const messages = Object.values(data.errors || {});
+    throw new Error(messages.flat().join(" ") || "Please check the product details.");
+  }
 
   if (!response.ok) {
     const message = await response.text();

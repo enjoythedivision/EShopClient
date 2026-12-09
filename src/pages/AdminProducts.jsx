@@ -171,7 +171,7 @@ export default function AdminProducts({ user }) {
                 </>
               )}
               <label htmlFor="admin-image">Artwork URL</label>
-              <input id="admin-image" name="imageUrl" type="url" placeholder="https://example.com/cover.jpg" value={formData.imageUrl} onChange={handleChange} />
+              <input id="admin-image" name="imageUrl" type="url" required placeholder="https://example.com/cover.jpg" value={formData.imageUrl} onChange={handleChange} />
               <label htmlFor="admin-category">Category</label>
               <select id="admin-category" name="productCategory" value={formData.productCategory} onChange={handleChange}>
                 <option value="Rock">Rock</option>
