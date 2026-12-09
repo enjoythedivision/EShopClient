@@ -15,6 +15,9 @@ export default function Header({ cartItems, user, setUser }) {
         <NavLink to="/products" className="nav-link">Records</NavLink>
         <NavLink to="/cart" className="nav-link">Cart ({cartItems.reduce((total, item) => total + item.quantity, 0)})</NavLink>
         {!user && <NavLink to="/login" className="nav-link">Login</NavLink>}
+        {user?.isAdmin && (
+          <NavLink to="/admin/products" className="nav-link">Manage products</NavLink>
+        )}
         {user && (
           <NavLink to="/my-orders" className="nav-link">My Orders</NavLink>
         )}

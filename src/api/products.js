@@ -39,10 +39,12 @@ export async function getProductsByCategory(category) {
   return response.json();
 }
 
-// These functions are reserved for the future admin interface.
+// Admin actions send the token so the API can check the user's role.
 export async function deleteProduct(id) {
+  const token = sessionStorage.getItem("accessToken");
   const response = await fetch(`${API_BASE_URL}/products/${encodeURIComponent(id)}`, {
     method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
   });
 
   if (!response.ok) {
@@ -52,10 +54,12 @@ export async function deleteProduct(id) {
 }
 
 export async function createProduct(productData) {
+  const token = sessionStorage.getItem("accessToken");
   const response = await fetch(`${API_BASE_URL}/products`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(productData),
   });
@@ -70,10 +74,12 @@ export async function createProduct(productData) {
 }
 
 export async function updateProduct(id, productData) {
+  const token = sessionStorage.getItem("accessToken");
   const response = await fetch(`${API_BASE_URL}/products/${encodeURIComponent(id)}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(productData),
   });

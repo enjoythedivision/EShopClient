@@ -16,6 +16,7 @@ import ShopInfo from "./pages/ShopInfo.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import MyOrders from "./pages/MyOrders.jsx";
+import AdminProducts from "./pages/AdminProducts.jsx";
 import "./App.css";
 
 export default function App() {
@@ -36,7 +37,7 @@ export default function App() {
         const token = sessionStorage.getItem("accessToken");
         if (!token) return;
 
-        const response = await fetch(`${API_BASE_URL}/auth/manage/info`, {
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -54,7 +55,7 @@ export default function App() {
         }
 
         const data = await response.json();
-        setUser({ email: data.email });
+        setUser({ email: data.email, isAdmin: data.isAdmin });
       } catch (error) {
         setAuthError(error.message);
       }
@@ -118,6 +119,7 @@ export default function App() {
             element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
           />
           <Route path="/my-orders" element={<MyOrders />} />
+          <Route path="/admin/products" element={<AdminProducts user={user} />} />
           <Route path="/products" element={<Products />} />
           <Route
             path="/products/:id"

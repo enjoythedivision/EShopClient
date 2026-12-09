@@ -35,8 +35,19 @@ export default function Login({ setUser }) {
       }
       
       const data = await response.json();
+      const userResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+        headers: {
+          Authorization: `Bearer ${data.accessToken}`,
+        },
+      });
+
+      if (!userResponse.ok) {
+        throw new Error("Could not load user information. Please try again.");
+      }
+
+      const userData = await userResponse.json();
       sessionStorage.setItem("accessToken", data.accessToken);
-      setUser({ email: formData.email });
+      setUser({ email: userData.email, isAdmin: userData.isAdmin });
       navigate("/");
     } catch (error) {
       setError(error.message);
