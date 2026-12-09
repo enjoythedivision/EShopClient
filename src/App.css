@@ -1277,3 +1277,92 @@ h1 {
     align-items: center;
   }
 }
+
+.admin-restock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.admin-restock input {
+  width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.25rem;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.admin-restock button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.25rem;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-restock button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.my-order {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.my-order-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.my-order-customer {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.my-order-customer p {
+  margin: 0 0 0.5rem;
+}
+
+.my-order-items {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.my-order-items li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.my-order-items small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: inherit;
+}
+
+.my-orders > .auth-message {
+  margin-bottom: 1rem;
+}

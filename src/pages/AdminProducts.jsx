@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, createProduct, updateProduct, deleteProduct } from "../api/products";
+import { getProducts, getProduct, createProduct, updateProduct, deleteProduct, restockProduct } from "../api/products";
 
 const emptyForm = {
   title: "", artist: "", description: "", price: "", stock: "0",
@@ -111,6 +111,31 @@ export default function AdminProducts({ user }) {
     }
   }
 
+  async function handleRestock(e, product) {
+    e.preventDefault();
+    if (isSubmitting || !user?.isAdmin) return;
+    const form = e.currentTarget;
+    const quantity = Number(form.elements.quantity.value);
+    if (!Number.isInteger(quantity) || quantity <= 0) return;
+    setIsSubmitting(true);
+    setError("");
+    setMessage("");
+
+    try {
+      await restockProduct(product.id, quantity);
+      const updated = await getProduct(product.id);
+      setProducts((previous) => previous.map((item) =>
+        item.id === product.id ? updated : item,
+      ));
+      form.reset();
+      setMessage("Stock updated.");
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   if (!user?.isAdmin) {
     return (
       <main className="admin-products container" id="main" tabIndex={-1}>
@@ -176,6 +201,11 @@ export default function AdminProducts({ user }) {
                   <button type="button" onClick={() => startEdit(product)} disabled={isSubmitting}>Edit</button>
                   <button type="button" className="admin-delete" onClick={() => handleDelete(product)} disabled={isSubmitting}>Delete</button>
                 </div>
+                <form className="admin-restock" onSubmit={(e) => handleRestock(e, product)}>
+                  <label htmlFor={`restock-${product.id}`}>Add stock</label>
+                  <input id={`restock-${product.id}`} name="quantity" type="number" min="1" max="2147483647" step="1" defaultValue="1" required disabled={isSubmitting} />
+                  <button type="submit" disabled={isSubmitting}>Restock</button>
+                </form>
               </article>
             ))}
           </div>

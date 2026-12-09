@@ -25,3 +25,29 @@ export async function createOrder(order) {
   if (response.status === 204) return;
   return response.json();
 }
+
+export async function getOrders() {
+  const token = sessionStorage.getItem("accessToken");
+  const response = await fetch(`${API_BASE_URL}/orders`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not load orders. Please check that you are signed in.");
+  }
+
+  return response.json();
+}
+
+export async function deleteOrder(id) {
+  const token = sessionStorage.getItem("accessToken");
+  const response = await fetch(`${API_BASE_URL}/orders/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(message || "Could not delete order.");
+  }
+}

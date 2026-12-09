@@ -92,3 +92,16 @@ export async function updateProduct(id, productData) {
   if (response.status === 204) return;
   return response.json();
 }
+
+export async function restockProduct(id, quantity) {
+  const token = sessionStorage.getItem("accessToken");
+  const response = await fetch(`${API_BASE_URL}/products/${id}/restock?quantity=${quantity}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(message || "Could not restock product.");
+  }
+}

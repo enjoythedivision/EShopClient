@@ -118,7 +118,8 @@ export default function App() {
             path="/cart"
             element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
           />
-          <Route path="/my-orders" element={<MyOrders />} />
+          <Route path="/my-orders" element={<MyOrders user={user} />} />
+          <Route path="/admin/orders" element={<MyOrders user={user} />} />
           <Route path="/admin/products" element={<AdminProducts user={user} />} />
           <Route path="/products" element={<Products />} />
           <Route

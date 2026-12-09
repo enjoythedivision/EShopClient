@@ -19,7 +19,9 @@ export default function Header({ cartItems, user, setUser }) {
           <NavLink to="/admin/products" className="nav-link">Manage products</NavLink>
         )}
         {user && (
-          <NavLink to="/my-orders" className="nav-link">My Orders</NavLink>
+          <NavLink to={user.isAdmin ? "/admin/orders" : "/my-orders"} className="nav-link">
+            {user.isAdmin ? "Manage orders" : "My Orders"}
+          </NavLink>
         )}
         {user && (
           <button type="button" className="logout-button" aria-label="Logout" title="Logout" onClick={handleLogout}>
