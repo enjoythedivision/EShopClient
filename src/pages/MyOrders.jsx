@@ -10,18 +10,25 @@ export default function MyOrders({ user }) {
 
   useEffect(() => {
     if (!user) return;
+    let ignore = false;
 
     async function fetchOrders() {
       try {
         const data = await getOrders();
-        setOrders(data);
-        setError("");
+        if (!ignore) {
+          setOrders(data);
+          setError("");
+        }
       } catch (error) {
-        setError(error.message);
+        if (!ignore) setError(error.message);
       }
     }
 
     fetchOrders();
+
+    return () => {
+      ignore = true;
+    };
   }, [user]);
 
   async function handleDelete(id) {

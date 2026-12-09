@@ -1,3 +1,4 @@
+import { checkSession } from "./checkSession";
 import { API_BASE_URL } from "./client";
 
 export async function createOrder(order) {
@@ -17,6 +18,8 @@ export async function createOrder(order) {
     body: JSON.stringify(order),
   });
 
+  checkSession(response, token);
+
   if (!response.ok) {
     const message = await response.text();
     throw new Error(message || "Error creating order.");
@@ -32,6 +35,8 @@ export async function getOrders() {
     headers: { Authorization: `Bearer ${token}` },
   });
 
+  checkSession(response, token);
+
   if (!response.ok) {
     throw new Error("Could not load orders. Please check that you are signed in.");
   }
@@ -45,6 +50,8 @@ export async function deleteOrder(id) {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });
+
+  checkSession(response, token);
 
   if (!response.ok) {
     const message = await response.text();

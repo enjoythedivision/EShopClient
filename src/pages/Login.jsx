@@ -64,7 +64,7 @@ export default function Login({ setUser }) {
 
         {location.state?.registrationSuccess && (
           <p className="auth-message auth-success" role="status">
-            Ο λογαριασμός δημιουργήθηκε. Κάνε login για να συνδεθείς.
+            Your account has been created. Please sign in.
           </p>
         )}
 
@@ -105,12 +105,12 @@ export default function Login({ setUser }) {
             </p>
           )}
           <button className="auth-submit" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Περίμενε…" : "Login"}
+            {isSubmitting ? "Please wait…" : "Login"}
           </button>
         </form>
 
         <p className="auth-switch">
-          Δεν έχεις λογαριασμό; <Link to="/register">Register</Link>
+          Don’t have an account? <Link to="/register">Register</Link>
         </p>
       </section>
     </main>

@@ -120,16 +120,22 @@ export default function AdminProducts({ user }) {
     setError("");
     setMessage("");
 
+    let stockWasAdded = false;
     try {
       await restockProduct(product.id, quantity);
+      stockWasAdded = true;
+      form.reset();
+      setMessage("Stock added successfully.");
       const updated = await getProduct(product.id);
       setProducts((previous) => previous.map((item) =>
         item.id === product.id ? updated : item,
       ));
-      form.reset();
-      setMessage("Stock updated.");
     } catch (error) {
-      setError(error.message);
+      if (stockWasAdded) {
+        setError("Stock was added, but the displayed quantity could not be refreshed. Refresh the page to see the current stock. Do not repeat the restock for this quantity.");
+      } else {
+        setError(error.message);
+      }
     } finally {
       setIsSubmitting(false);
     }

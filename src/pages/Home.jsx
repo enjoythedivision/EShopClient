@@ -40,7 +40,7 @@ export default function Home() {
   if (error) {
     return (
       <main className="home container" id="main" tabIndex={-1}>
-        <p role="alert">Δεν ήταν δυνατή η φόρτωση των προϊόντων. Δοκίμασε ξανά αργότερα.</p>
+        <p role="alert">Could not load products. Please try again later.</p>
       </main>
     );
   }

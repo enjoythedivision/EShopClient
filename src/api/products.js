@@ -1,3 +1,4 @@
+import { checkSession } from "./checkSession";
 import { API_BASE_URL } from "./client";
 
 export async function getProducts() {
@@ -47,6 +48,8 @@ export async function deleteProduct(id) {
     headers: { Authorization: `Bearer ${token}` },
   });
 
+  checkSession(response, token);
+
   if (!response.ok) {
     const message = await response.text();
     throw new Error(message || "Error deleting product.");
@@ -63,6 +66,8 @@ export async function createProduct(productData) {
     },
     body: JSON.stringify(productData),
   });
+
+  checkSession(response, token);
 
   if (response.status === 400) {
     const data = await response.json();
@@ -90,6 +95,8 @@ export async function updateProduct(id, productData) {
     body: JSON.stringify(productData),
   });
 
+  checkSession(response, token);
+
   if (response.status === 400) {
     const data = await response.json();
     const messages = Object.values(data.errors || {});
@@ -111,6 +118,8 @@ export async function restockProduct(id, quantity) {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
   });
+
+  checkSession(response, token);
 
   if (!response.ok) {
     const message = await response.text();

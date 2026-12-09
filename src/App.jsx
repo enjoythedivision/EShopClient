@@ -4,6 +4,7 @@ import Footer from "./components/Footer.jsx";
 import { useEffect, useState } from "react";
 import { CART_STORAGE_KEY, restoreCart } from "./state/cart.js";
 import { API_BASE_URL } from "./api/client.js";
+import { checkSession } from "./api/checkSession.js";
 import Home from "./pages/Home.jsx";
 import Cart from "./pages/Cart.jsx";
 import Products from "./pages/Products.jsx";
@@ -32,10 +33,11 @@ export default function App() {
   });
 
   useEffect(() => {
+    const token = sessionStorage.getItem("accessToken");
+    if (!token) return;
+
     async function checkUser() {
       try {
-        const token = sessionStorage.getItem("accessToken");
-        if (!token) return;
 
         const response = await fetch(`${API_BASE_URL}/auth/me`, {
           method: "GET",
@@ -44,20 +46,19 @@ export default function App() {
           },
         });
 
-        if (response.status === 401) {
-          sessionStorage.removeItem("accessToken");
-          setUser(null);
-          return;
-        }
-
+        checkSession(response, token);
         if (!response.ok) {
           throw new Error("Could not check your login. Please try refreshing the page.");
         }
 
         const data = await response.json();
-        setUser({ email: data.email, isAdmin: data.isAdmin });
+        if (sessionStorage.getItem("accessToken") === token) {
+          setUser({ email: data.email, isAdmin: data.isAdmin });
+        }
       } catch (error) {
-        setAuthError(error.message);
+        if (sessionStorage.getItem("accessToken") === token) {
+          setAuthError(error.message);
+        }
       }
     }
 
@@ -72,6 +73,11 @@ export default function App() {
       // The cart still works if browser storage is unavailable.
     }
   }, [cartItems]);
+
+  function handleLogin(userData) {
+    setUser(userData);
+    setAuthError("");
+  }
 
   function addToCart(product) {
     setCartItems((previousItems) => {
@@ -104,7 +110,7 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route
             path="/login"
-            element={<Login setUser={setUser} />}
+            element={<Login setUser={handleLogin} />}
           />
           <Route path="/order-complete" element={<OrderStatus />} />
           <Route path="/info/:page" element={<ShopInfo />} />
@@ -118,8 +124,8 @@ export default function App() {
             path="/cart"
             element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
           />
-          <Route path="/orders" element={<MyOrders user={user} />} />
-          <Route path="/admin/products" element={<AdminProducts user={user} />} />
+          <Route path="/orders" element={<MyOrders key={user ? user.email + user.isAdmin : "guest"} user={user} />} />
+          <Route path="/admin/products" element={<AdminProducts key={user ? user.email : "guest"} user={user} />} />
           <Route path="/products" element={<Products />} />
           <Route
             path="/products/:id"

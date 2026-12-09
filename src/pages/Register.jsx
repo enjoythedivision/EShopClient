@@ -89,12 +89,12 @@ export default function Register() {
             </p>
           )}
           <button className="auth-submit" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Περίμενε…" : "Create account"}
+            {isSubmitting ? "Please wait…" : "Create account"}
           </button>
         </form>
 
         <p className="auth-switch">
-          Έχεις ήδη λογαριασμό; <Link to="/login">Login</Link>
+          Already have an account? <Link to="/login">Login</Link>
         </p>
       </section>
     </main>
