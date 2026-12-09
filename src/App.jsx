@@ -82,6 +82,7 @@ export default function App() {
     try {
       localStorage.setItem("eshop.cart.v1", JSON.stringify(cartItems));
     } catch {
+      return;
     }
   }, [cartItems]);
 
