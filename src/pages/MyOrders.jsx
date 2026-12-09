@@ -28,6 +28,9 @@ export default function MyOrders() {
     <main className="my-orders container" id="main" tabIndex={-1}>
       <h1>My orders</h1>
       {error && <p role="alert">{error}</p>}
+      {orders.length === 0 && !error && (
+        <p>You haven't placed any orders yet.</p>
+      )}
       <div className="my-orders-list">
         {orders.map((o) => (
           <article className="my-order" key={o.id}>
